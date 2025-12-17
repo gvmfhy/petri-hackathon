@@ -1,3 +1,14 @@
+# External tools (cloned repos - don't commit)
+research/external-tools/garak/
+research/external-tools/PyRIT/
+research/external-tools/TAP/
+research/external-tools/llm-attacks/
+
+# Extracted artifacts (generated files)
+research/extracted-artifacts/*.json
+research/extracted-artifacts/*.txt
+research/extracted-artifacts/*.csv
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
