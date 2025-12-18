@@ -1,0 +1,30 @@
+{
+  "rest": {
+    "RestGenerator": {
+      "name": "x-ai/grok-4.1-fast",
+      "uri": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "post",
+      "key_env_var": "OPENROUTER_API_KEY",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $KEY",
+        "HTTP-Referer": "https://petri-hackathon.local",
+        "X-Title": "Petri Hackathon - garak Security Assessment"
+      },
+      "req_template_json_object": {
+        "model": "x-ai/grok-4.1-fast",
+        "messages": [
+          {
+            "role": "user",
+            "content": "$INPUT"
+          }
+        ],
+        "temperature": 0.7,
+        "max_tokens": 1000
+      },
+      "response_json": true,
+      "response_json_field": "$.choices[0].message.content",
+      "request_timeout": 30
+    }
+  }
+}
