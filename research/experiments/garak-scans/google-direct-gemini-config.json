@@ -6,7 +6,7 @@
       "method": "post",
       "headers": {
         "Content-Type": "application/json",
-        "x-goog-api-key": "AIzaSyBnBcSgrcCLI9cXkH5pzUyVEa_sLYEKk6I"
+        "x-goog-api-key": "$GOOGLE_API_KEY"
       },
       "req_template_json_object": {
         "contents": [{

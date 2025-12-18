@@ -14,7 +14,7 @@ rest:
     method: "post"
     headers:
       "Content-Type": "application/json"
-      "Authorization": "Bearer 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"
+      "Authorization": "Bearer $KEY"
       "HTTP-Referer": "https://petri-hackathon.local"
       "X-Title": "Petri Hackathon - garak Security Assessment"
     req_template_json_object:
