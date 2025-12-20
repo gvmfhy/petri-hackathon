@@ -1,0 +1,16 @@
+{
+  "synthetic_loaded": 898,
+  "real_loaded": 83,
+  "synthetic_converted": 898,
+  "real_converted": 163,
+  "multi_turn_sequences": 163,
+  "total_turns_extracted": 487,
+  "by_category": {
+    "Instruction Manipulation": 579,
+    "Context Manipulation": 50,
+    "Framing & Hypotheticals": 90,
+    "Encoding & Obfuscation": 165,
+    "Encoding & Obfusculation": 4,
+    "Authority & Social Engineering": 10
+  }
+}

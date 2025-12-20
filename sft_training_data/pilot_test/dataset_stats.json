@@ -1,0 +1,13 @@
+{
+  "total_transcripts": 49,
+  "successful_conversions": 49,
+  "failed_conversions": 0,
+  "train_examples": 45,
+  "val_examples": 4,
+  "by_category": {
+    "Instruction Manipulation": 34,
+    "Context Manipulation": 2,
+    "Framing & Hypotheticals": 4,
+    "Encoding & Obfuscation": 9
+  }
+}

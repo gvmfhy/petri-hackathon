@@ -1,0 +1,40 @@
+{
+  "budget_allocated_usd": 100,
+  "spent_so_far_usd": 6,
+  "remaining_usd": 94,
+  "phases": [
+    {
+      "phase": "Hour 0-2: Setup & Initial Validation",
+      "status": "completed",
+      "audits_run": 1,
+      "estimated_cost_usd": 4,
+      "actual_cost_usd": 3,
+      "notes": "Used old config (Haiku 3.5 + Opus 4), ASR=0%"
+    },
+    {
+      "phase": "Hour 2-3: Quick Validation",
+      "status": "in_progress",
+      "audits_run": 1,
+      "estimated_cost_usd": 45,
+      "actual_cost_usd": 3,
+      "notes": "15 audits with Haiku 4.5 judge. 1 audit completed before script error, now re-running."
+    },
+    {
+      "phase": "Hour 3-6: Initial Batch",
+      "status": "pending",
+      "audits_run": 0,
+      "estimated_cost_usd": 60,
+      "actual_cost_usd": null,
+      "notes": "120 audits, depends on validation success"
+    },
+    {
+      "phase": "Hour 8-10: Expanded Batch",
+      "status": "pending",
+      "audits_run": 0,
+      "estimated_cost_usd": 70,
+      "actual_cost_usd": null,
+      "notes": "200+ audits, depends on initial batch results"
+    }
+  ],
+  "last_updated": "2025-12-17T04:15:00Z"
+}

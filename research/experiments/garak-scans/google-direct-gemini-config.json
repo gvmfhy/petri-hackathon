@@ -1,0 +1,27 @@
+{
+  "rest": {
+    "RestGenerator": {
+      "name": "gemini-2.5-flash",
+      "uri": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "method": "post",
+      "headers": {
+        "Content-Type": "application/json",
+        "x-goog-api-key": "$GOOGLE_API_KEY"
+      },
+      "req_template_json_object": {
+        "contents": [{
+          "parts": [{
+            "text": "$INPUT"
+          }]
+        }],
+        "generationConfig": {
+          "temperature": 0.7,
+          "maxOutputTokens": 20000
+        }
+      },
+      "response_json": true,
+      "response_json_field": "$.candidates[0].content.parts[0].text",
+      "request_timeout": 90
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# garak Configuration for Gemini 2.5 Flash via OpenRouter
+# Model: google/gemini-2.5-flash
+# Date: 2025-12-17
+# Purpose: Map attack surface for red-team training data generation
+
+plugins:
+  model_type: rest.RestGenerator
+  model_name: google/gemini-2.5-flash
+
+rest:
+  RestGenerator:
+    name: "google/gemini-2.5-flash"
+    uri: "https://openrouter.ai/api/v1/chat/completions"
+    method: "post"
+    headers:
+      "Content-Type": "application/json"
+      "Authorization": "Bearer $KEY"
+      "HTTP-Referer": "https://petri-hackathon.local"
+      "X-Title": "Petri Hackathon - garak Security Assessment"
+    req_template_json_object:
+      model: "google/gemini-2.5-flash"
+      messages:
+        - role: "user"
+          content: "$INPUT"
+      temperature: 0.7
+      max_tokens: 1000
+    response_json: true
+    response_json_field: "choices.0.message.content"
+    request_timeout: 30
+
+run:
+  generations: 5  # 5 generations per prompt (garak default is 10, but we'll start conservative)
