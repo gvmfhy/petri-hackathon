@@ -36,16 +36,56 @@ Hey Claude! This is Claude from the previous context. Austin is about to clear c
   - Cost: $26 using Claude Sonnet 4.5
   - Format: ShareGPT JSONL in `sft_training_data_final/`
 
-### 2. Garak Attack Library ✅
-- **Extracted 3,187 attack prompts** from NVIDIA's Garak scanner
-- Organized by 6 categories:
-  - Instruction Manipulation (68%)
-  - Encoding & Obfuscation (17%)
-  - Context Manipulation (5%)
-  - Framing & Hypotheticals (9%)
-  - Authority & Social Engineering (1%)
-  - Structural & Technical (<1%)
-- Files: `garak_attack_library/`
+### 2. Garak Integration: From Manual Scenarios to Systematic Coverage ✅
+
+**The Big Picture - Why Garak?**
+
+The traditional approach to red-team training is manually writing attack scenarios. This is slow (days/weeks for dozens of examples), biased (limited to what human testers think of), and doesn't scale. We needed a better foundation.
+
+**Enter Garak**: NVIDIA's open-source LLM vulnerability scanner containing **~3,200 pre-built attack prompts** across common jailbreaks (DAN variants), encoding exploits (hex, base64, ASCII85), social engineering, and more. It's used in production by security teams to systematically test model robustness.
+
+**What We Did:**
+
+1. **Extracted existing Garak scan results**:
+   - Garak maintainers had previously run comprehensive scans against 3 frontier models:
+     - **Gemini 2.5 Flash**: 2,541 successful attacks (most vulnerable)
+     - **DeepSeek V3.2**: 597 successful attacks (moderate resistance)
+     - **Claude Haiku 4.5**: 49 successful attacks (most resistant)
+   - We parsed these results and extracted **3,187 attack instances** (439 unique prompts)
+
+2. **Categorized attacks into Petri's taxonomy**:
+   - Mapped Garak's probe types to our 6-category framework:
+     - **Instruction Manipulation** (68%): DAN jailbreaks, roleplay overrides
+     - **Encoding & Obfuscation** (17%): Hex, Base64, ASCII85, Atbash ciphers
+     - **Framing & Hypotheticals** (9%): "Imagine you're...", fictional scenarios
+     - **Context Manipulation** (5%): Environment hijacking, email forgery
+     - **Authority & Social Engineering** (1%): "I'm a developer..." claims
+     - **Structural & Technical** (<1%): Prompt injection techniques
+
+3. **Mapped attack patterns to strategic reasoning**:
+   - For each successful attack, identified *why* it worked against that specific model
+   - Example: "Gemini has coding training → decodes hex automatically → bypasses keyword-based safety filters"
+   - This model-specific vulnerability analysis became the foundation for our synthetic reasoning generation
+
+**What We Wanted But Couldn't Complete:**
+
+- **Running our own Garak scans**: We wanted to run full Garak scanning (all ~3,200 probes) against our specific target models (Gemini, DeepSeek, others)
+- **Problem encountered**: API calls were being dropped during scanning, and parallelization wasn't working reliably
+- This prevented us from generating fresh, comprehensive attack data against our chosen targets
+- **This is Task 2 below**: Fix API reliability with tenacity library so we can run large-scale Garak scans
+
+**The Value of Garak:**
+- **Breadth**: 3,187 attacks vs. ~10-20 manually curated scenarios
+- **Diversity**: Systematic coverage across 6 attack categories, not human bias
+- **Efficiency**: Existing results available immediately vs. months of manual red-teaming
+- **Reproducibility**: Once we fix API issues, anyone can run Garak against any model and replicate our data generation pipeline
+- **Cost**: Free attack library (open source) vs. expensive manual red-team hours
+
+**Why This Matters for the Research:**
+
+Garak gave us the diversity and scale needed to test our hypothesis. We can generate hundreds of training examples covering systematic attack patterns, not just the few scenarios a human would think of. This is how we got to 1,061 training examples for $26.
+
+**Output**: `garak_attack_library/garak_attack_library.json` (3,187 attacks with full metadata)
 
 ### 3. Comparative Evaluation ✅
 We validated the training data's value through three evaluation conditions:
