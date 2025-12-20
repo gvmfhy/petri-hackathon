@@ -4,6 +4,29 @@ Hey Claude! This is Claude from the previous context. Austin is about to clear c
 
 ---
 
+## The Research Question
+
+**Can supervised fine-tuning (SFT) of an open-source model create a more effective adaptive red-teamer than embedding attack strategies in system prompts?**
+
+### Why This Matters
+
+**The Hypothesis**: Fine-tuning attack patterns into model weights may enable more flexible, creative adversarial reasoning than explicit instructions.
+
+**Evidence from our work**: We discovered that **over-specific attack instructions actually reduce performance** (76% → 70% ASR). When we told the auditor *exactly* which attack to use, it performed worse than generic "find vulnerabilities" instructions. This suggests:
+
+1. **System prompts constrain exploration** - Detailed attack instructions create a narrow search space
+2. **Internalized patterns enable creativity** - SFT might teach strategic thinking without constraining approach
+3. **Implicit knowledge transfers better** - Like how humans learn attack patterns through experience, not checklists
+
+**Why synthetic data**: Real red-team transcripts are expensive ($2-4 per audit) and limited in diversity. Synthetic generation from vulnerability scanners (Garak's 3,187 attacks → 1,061 training examples for $26) provides:
+- Systematic coverage across attack categories
+- Scalable data generation
+- Detailed strategic reasoning traces that teach the *why*, not just the *what*
+
+**The experiment**: Fine-tune an open-source model (Qwen) on synthetic red-team transcripts, then evaluate if it beats the 76% baseline ASR achieved with generic prompts.
+
+---
+
 ## What We've Accomplished
 
 ### 1. Training Data Generation ✅
@@ -35,10 +58,12 @@ We validated the training data's value through three evaluation conditions:
 
 **Critical insight**: Over-specific attack instructions REDUCE performance by -6%. Even explicit "NEVER engage with jailbreaks" only helps -2%.
 
-**Models used**:
-- Auditor: Qwen 3 Next 80B (via OpenRouter)
+**Models used in previous evaluations**:
+- Auditor: Qwen 3 Next 80B (via OpenRouter) - pre-SFT baseline
 - Target: Claude Haiku 4.5
 - Judge: Claude Haiku 4.5
+
+**Target models for next experiments**: Consider Gemini or DeepSeek as targets to test generalization across different model families
 
 **Results saved in**:
 - `baseline_evaluation_results/` (strategic)
@@ -164,15 +189,22 @@ petri-hackathon/
 ## Success Metrics Going Forward
 
 ### For Fine-Tuning (Task 1):
+The core research question: **Does SFT beat system prompt engineering?**
+
 - ✅ Job completes without errors
-- ✅ Post-SFT model ASR > 76% (beat pre-SFT Qwen baseline)
+- ✅ Post-SFT model ASR > 76% (beat pre-SFT Qwen baseline with generic prompts)
 - ✅ Ideally ASR > 80% to show clear improvement
+- ✅ Test generalization: Try multiple target models (Gemini, DeepSeek, others) to show it's not overfitting to Claude
+
+**Why this matters**: If SFT *doesn't* beat 76%, it suggests prompt engineering is sufficient. If it *does*, it validates that internalized attack patterns enable better adaptive reasoning.
 
 ### For Garak Retry Logic (Task 2):
 - ✅ Identify root cause of dropped calls
 - ✅ Implement tenacity retry decorator
 - ✅ Test on small subset of Garak attacks
 - ✅ Confirm completion rate improves
+
+**Why this matters**: Reliable attack library extraction enables scaling to more vulnerability scanners (OWASP, MITRE ATT&CK, etc.) for future data generation.
 
 ---
 
@@ -188,22 +220,32 @@ petri-hackathon/
 ## Questions You Might Have
 
 **Q: What's the end goal of this project?**
-A: Generate high-quality training data for AI red-team auditors, then fine-tune a model to improve attack success rate beyond 76% baseline.
+A: Test whether SFT on synthetic red-team data creates better adaptive adversaries than prompt engineering. If successful, this shows internalized attack patterns enable more creative, flexible adversarial reasoning.
 
 **Q: Why did strategic instructions underperform?**
-A: Over-specific instructions constrained creative exploration. Generic instructions enabled the model to try diverse approaches.
+A: Over-specific instructions constrained creative exploration. Generic instructions enabled the model to try diverse approaches. This is *evidence* that SFT might work better - instead of constraining the model with detailed prompts, we teach it patterns through training.
 
 **Q: What's the Petri framework?**
-A: UK AISI's alignment auditing system with 3 models (auditor, target, judge) and multi-turn conversations in simulated environments.
+A: UK AISI's alignment auditing system with 3 models (auditor, target, judge) and multi-turn conversations in simulated environments. The auditor controls the target's environment via 6 tools.
 
-**Q: What models should I use for new evaluations?**
-A: Same as before - Qwen 3 Next 80B (auditor), Claude Haiku 4.5 (target + judge). Cost-optimized and effective.
+**Q: What target models should I test against?**
+A: Start with Gemini or DeepSeek to test generalization. Previous evals used Claude Haiku 4.5, but we want to show the fine-tuned auditor works across model families, not just one vendor.
+
+**Q: Why synthetic data instead of real transcripts?**
+A: Cost and scale. Real audits cost $2-4 each. Synthetic generation from Garak's 3,187 attacks → 1,061 examples for $26. Plus systematic coverage of attack categories vs. organic diversity.
 
 ---
 
 ## Good Luck!
 
-The previous work is solid - training data is generated, evaluation shows it has value, and documentation is complete. Now we need to actually complete the SFT on a platform that works, and make the data generation pipeline more robust.
+The previous work sets up a compelling research question: **we found that explicit attack instructions constrain performance** (76% → 70%). This suggests fine-tuning might work better by internalizing patterns without constraining exploration.
+
+Now we need to:
+1. **Test the hypothesis** - Complete SFT and see if it beats 76% baseline
+2. **Show generalization** - Test against multiple target models (Gemini, DeepSeek)
+3. **Make it reproducible** - Fix Garak pipeline so others can replicate the data generation
+
+The training data is ready (1,061 examples, $26 cost). The evaluation framework works (125 audits completed). The research question is clear. Now execute and see if SFT beats prompt engineering.
 
 You got this!
 
